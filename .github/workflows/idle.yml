@@ -39,6 +39,7 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::575458732659:role/finsight-finops-github-actions-role
           aws-region: sa-east-1
+          role-session-name: FinSightIdleSession
 
       - name: Verify AWS account
         shell: bash
