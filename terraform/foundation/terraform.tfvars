@@ -1,0 +1,6 @@
+region              = "sa-east-1"
+project_name        = "finsight-finops"
+ecr_repository_name = "finsight-finops"
+github_owner        = "Aryan1826"
+github_repository   = "finsight-finops"
+github_branch       = "main"

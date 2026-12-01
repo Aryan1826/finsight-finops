@@ -53,7 +53,11 @@ resource "aws_iam_policy" "github_deployment" {
         ]
         Resource = [
           "arn:aws:s3:::finsight-finops-tfstate-locking-file/finsight/production/terraform.tfstate",
-          "arn:aws:s3:::finsight-finops-tfstate-locking-file/finsight/production/terraform.tfstate.tflock"
+          "arn:aws:s3:::finsight-finops-tfstate-locking-file/finsight/production/terraform.tfstate.tflock",
+          "arn:aws:s3:::finsight-finops-tfstate-locking-file/finsight/foundation/terraform.tfstate",
+          "arn:aws:s3:::finsight-finops-tfstate-locking-file/finsight/foundation/terraform.tfstate.tflock",
+          "arn:aws:s3:::finsight-finops-tfstate-locking-file/finsight/app/terraform.tfstate",
+          "arn:aws:s3:::finsight-finops-tfstate-locking-file/finsight/app/terraform.tfstate.tflock"
         ]
       },
       {
@@ -67,7 +71,14 @@ resource "aws_iam_policy" "github_deployment" {
           StringLike = {
             "s3:prefix" = [
               "finsight/production/terraform.tfstate",
-              "finsight/production/terraform.tfstate.tflock"
+              "finsight/production/terraform.tfstate.tflock",
+              "finsight/production/terraform.tfstate*",
+              "finsight/foundation/terraform.tfstate",
+              "finsight/foundation/terraform.tfstate.tflock",
+              "finsight/foundation/terraform.tfstate*",
+              "finsight/app/terraform.tfstate",
+              "finsight/app/terraform.tfstate.tflock",
+              "finsight/app/terraform.tfstate*"
             ]
           }
         }
