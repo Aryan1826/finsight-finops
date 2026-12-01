@@ -29,6 +29,6 @@ resource "aws_iam_policy" "terraform_cloudwatch" {
   })
 }
 resource "aws_iam_role_policy_attachment" "terraform_cloudwatch" {
-  role = aws_iam_role.github_actions.name
+  role       = aws_iam_role.github_actions.name
   policy_arn = aws_iam_policy.terraform_cloudwatch.arn
 }

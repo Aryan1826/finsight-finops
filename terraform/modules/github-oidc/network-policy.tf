@@ -91,16 +91,16 @@ resource "aws_iam_policy" "terraform_network" {
         Resource = "*"
       },
       {
-        "Effect": "Allow",
-        "Action": [
+        "Effect" : "Allow",
+        "Action" : [
           "ec2:DisassociateAddress"
         ],
-        "Resource": "*"
+        "Resource" : "*"
       }
     ]
   })
 }
 resource "aws_iam_role_policy_attachment" "terraform_network" {
-    role = aws_iam_role.github_actions.name
-    policy_arn = aws_iam_policy.terraform_network.arn
+  role       = aws_iam_role.github_actions.name
+  policy_arn = aws_iam_policy.terraform_network.arn
 }

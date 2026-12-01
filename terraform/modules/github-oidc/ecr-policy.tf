@@ -1,7 +1,7 @@
 resource "aws_iam_policy" "terraform_ecr" {
-    name = "${var.project_name}-terraform-ecr-policy"
-    policy = jsonencode({
-         Version = "2012-10-17"
+  name = "${var.project_name}-terraform-ecr-policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
     Statement = [
       {
         Sid    = "ECRReadOperations"
@@ -47,9 +47,9 @@ resource "aws_iam_policy" "terraform_ecr" {
         Resource = "*"
       }
     ]
-    })
+  })
 }
 resource "aws_iam_role_policy_attachment" "terraform_ecr" {
-  role = aws_iam_role.github_actions.name
+  role       = aws_iam_role.github_actions.name
   policy_arn = aws_iam_policy.terraform_ecr.arn
 }

@@ -1,7 +1,7 @@
 resource "aws_iam_policy" "terraform_iam" {
-    name = "${var.project_name}-terraform-iam-policy"
-    policy = jsonencode({
-        Version = "2012-10-17"
+  name = "${var.project_name}-terraform-iam-policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
     Statement = [
       {
         Sid    = "IAMReadOperations"
@@ -70,9 +70,9 @@ resource "aws_iam_policy" "terraform_iam" {
         }
       }
     ]
-    })
+  })
 }
 resource "aws_iam_role_policy_attachment" "terraform_iam" {
-    role = aws_iam_role.github_actions.name
-    policy_arn = aws_iam_policy.terraform_iam.arn
+  role       = aws_iam_role.github_actions.name
+  policy_arn = aws_iam_policy.terraform_iam.arn
 }

@@ -14,7 +14,7 @@ variable "ecr_repository_url" {
   type = string
 }
 variable "image_tag" {
-  type = string
+  type    = string
   default = "v1"
 }
 variable "execution_role_arn" {
@@ -24,15 +24,15 @@ variable "task_role_arn" {
   type = string
 }
 variable "cpu" {
-  type = number
+  type    = number
   default = 512
 }
 variable "memory" {
-  type = number
+  type    = number
   default = 1024
 }
 variable "desired_count" {
-  type = number
+  type    = number
   default = 0
 }
 variable "alb_security_group_id" {

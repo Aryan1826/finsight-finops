@@ -8,7 +8,7 @@ variable "github_repository" {
   type = string
 }
 variable "github_branch" {
-  type = string
+  type    = string
   default = "main"
 }
 variable "region" {

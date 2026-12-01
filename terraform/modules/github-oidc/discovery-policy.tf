@@ -15,6 +15,6 @@ resource "aws_iam_policy" "terraform_discovery" {
   })
 }
 resource "aws_iam_role_policy_attachment" "terraform_discovery" {
-  role = aws_iam_role.github_actions.name
+  role       = aws_iam_role.github_actions.name
   policy_arn = aws_iam_policy.terraform_discovery.arn
 }
