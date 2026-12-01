@@ -1,4 +1,4 @@
-```yaml
+
 name: FinSight - Restore Application
 
 on:
@@ -77,4 +77,3 @@ jobs:
       - name: Execute Restore
         working-directory: ${{ env.TF_DIR }}
         run: terraform apply -input=false -auto-approve restore.tfplan
-```
