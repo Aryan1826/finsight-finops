@@ -89,16 +89,20 @@ The application will start on `http://localhost:8501`.
 FinSight supports three authentication methods for live AWS account telemetry:
 
 ### 1. AWS Access Key Credentials (Direct Entry)
+
 Allows users to connect their AWS accounts directly by entering credentials into the web UI without configuring local AWS CLI profiles:
+
 - **AWS Access Key ID**: 20-character identifier (e.g. `AKIA...` or `ASIA...`)
 - **AWS Secret Access Key**: Masked password field
 - **AWS Session Token (Optional)**: Masked field for temporary credentials generated via STS or AWS IAM Identity Center
 - **AWS Region**: Selectable region (defaults to `ap-south-1`)
 
 ### 2. Cross-Account IAM Role (1-Click CloudFormation)
+
 Connects securely via STS AssumeRole using an automated CloudFormation onboarding template with a cryptographically secure External ID.
 
 ### 3. Local AWS Profile
+
 Connects via local AWS CLI profile configured in `~/.aws/credentials` or the default AWS SDK credential chain.
 
 ## Security Architecture & Non-Persistence
