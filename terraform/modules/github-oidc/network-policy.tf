@@ -89,6 +89,13 @@ resource "aws_iam_policy" "terraform_network" {
           "ec2:DeleteTags"
         ]
         Resource = "*"
+      },
+      {
+        "Effect": "Allow",
+        "Action": [
+          "ec2:DisassociateAddress"
+        ],
+        "Resource": "*"
       }
     ]
   })
