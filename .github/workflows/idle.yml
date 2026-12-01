@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_destroy:
-        description: "Choose DESTROY to proceed"
+        description: "Confirm application destruction"
         required: true
         type: choice
         options:
@@ -13,8 +13,8 @@ on:
         default: NO
 
 permissions:
+  contents: read
   id-token: write
-  contents: write
 
 concurrency:
   group: finsight-production-deploy
@@ -35,21 +35,17 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@master
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::575458732659:role/finsight-finops-github-actions-role
           aws-region: sa-east-1
-          role-session-name: FinSightIdleSession
+          role-session-name: FinSightIdlePlan
 
       - name: Verify AWS account
         shell: bash
         run: |
           ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-          if [ "$ACCOUNT_ID" != "575458732659" ]; then
-            echo "Unexpected AWS account: $ACCOUNT_ID"
-            exit 1
-          fi
-          echo "AWS account verified: $ACCOUNT_ID"
+          test "$ACCOUNT_ID" = "575458732659" || exit 1
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -58,19 +54,19 @@ jobs:
           terraform_wrapper: false
 
       - name: Terraform Init
-        working-directory: ${{ env.TF_DIR }}
+        working-directory: terraform/app
         run: terraform init -input=false
 
       - name: Terraform Validate
-        working-directory: ${{ env.TF_DIR }}
+        working-directory: terraform/app
         run: terraform validate
 
       - name: Generate Destroy Plan
-        working-directory: ${{ env.TF_DIR }}
+        working-directory: terraform/app
         run: terraform plan -destroy -input=false -out=destroy.tfplan
 
       - name: Display Destroy Plan
-        working-directory: ${{ env.TF_DIR }}
+        working-directory: terraform/app
         run: terraform show -no-color destroy.tfplan
 
       - name: Upload Destroy Plan
@@ -94,18 +90,15 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ env.AWS_ROLE_ARN }}
-          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: arn:aws:iam::575458732659:role/finsight-finops-github-actions-role
+          aws-region: sa-east-1
+          role-session-name: FinSightIdleDestroy
 
       - name: Verify AWS account
         shell: bash
         run: |
           ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-          if [ "$ACCOUNT_ID" != "575458732659" ]; then
-            echo "Unexpected AWS account: $ACCOUNT_ID"
-            exit 1
-          fi
-          echo "AWS account verified: $ACCOUNT_ID"
+          test "$ACCOUNT_ID" = "575458732659" || exit 1
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -114,7 +107,7 @@ jobs:
           terraform_wrapper: false
 
       - name: Terraform Init
-        working-directory: ${{ env.TF_DIR }}
+        working-directory: terraform/app
         run: terraform init -input=false
 
       - name: Download Destroy Plan
@@ -123,6 +116,6 @@ jobs:
           name: finsight-app-destroy-plan
           path: terraform/app
 
-      - name: Execute Approved Destroy Plan
-        working-directory: ${{ env.TF_DIR }}
+      - name: Execute Destroy Plan
+        working-directory: terraform/app
         run: terraform apply -input=false -auto-approve destroy.tfplan
