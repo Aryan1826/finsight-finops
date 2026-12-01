@@ -1,3 +1,4 @@
+```yaml
 name: FinSight - Restore Application
 
 on:
@@ -22,7 +23,7 @@ concurrency:
 
 env:
   AWS_REGION: sa-east-1
-  TF_DIR: terraform/app
+  TF_DIR: terraform/root
   AWS_ROLE_ARN: arn:aws:iam::575458732659:role/finsight-finops-github-actions-role
 
 jobs:
@@ -76,3 +77,4 @@ jobs:
       - name: Execute Restore
         working-directory: ${{ env.TF_DIR }}
         run: terraform apply -input=false -auto-approve restore.tfplan
+```
