@@ -38,7 +38,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::575458732659:role/finsight-finops-github-actions-role
-          aws-region: ${{ env.AWS_REGION }}
+          aws-region: sa-east-1
 
       - name: Verify AWS account
         shell: bash
