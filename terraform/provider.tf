@@ -8,6 +8,6 @@ terraform {
 }
 
 provider "aws" {
-  profile = "anna"
+  #profile = "anna"
   region  = "sa-east-1"
 }
