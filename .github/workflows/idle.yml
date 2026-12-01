@@ -1,10 +1,10 @@
-name: FinSight - Idle (Destroy Application)
+name: FinSight Idle - Destroy Application
 
 on:
   workflow_dispatch:
     inputs:
-      confirm_destroy:
-        description: "Confirm destruction of FinSight infrastructure"
+      confirm:
+        description: "Select DESTROY to remove application infrastructure"
         required: true
         type: choice
         options:
@@ -20,39 +20,34 @@ concurrency:
   group: finsight-production-deploy
   cancel-in-progress: false
 
+env:
+  AWS_REGION: sa-east-1
+  TF_DIR: terraform/root
+
 jobs:
   destroy:
-    name: Destroy FinSight Application Infrastructure
-    if: ${{ inputs.confirm_destroy == 'DESTROY' }}
+    name: Destroy Application Infrastructure
     runs-on: ubuntu-latest
 
-    env:
-      AWS_REGION: sa-east-1
-      TF_DIR: terraform/app
+    if: github.event.inputs.confirm == 'DESTROY'
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure AWS credentials
+      - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::575458732659:role/finsight-finops-github-actions-role
           aws-region: sa-east-1
 
       - name: Verify AWS Account
-        run: |
-          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-          if [ "$ACCOUNT_ID" != "575458732659" ]; then
-            echo "Wrong AWS account. Aborting."
-            exit 1
-          fi
-          echo "AWS account verified."
+        run: aws sts get-caller-identity
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.10.5"
+          terraform_version: 1.10.5
           terraform_wrapper: false
 
       - name: Terraform Init
@@ -63,14 +58,19 @@ jobs:
         working-directory: ${{ env.TF_DIR }}
         run: terraform validate
 
-      - name: Generate Destroy Plan
+      - name: Plan Application Infrastructure Destroy
         working-directory: ${{ env.TF_DIR }}
-        run: terraform plan -destroy -input=false -out=destroy.tfplan
+        run: |
+          terraform plan -destroy -input=false \
+            -target=module.ecs \
+            -target=module.alb \
+            -target=module.vpc \
+            -out=idle.tfplan
 
-      - name: Display Destroy Plan
+      - name: Show Destroy Plan
         working-directory: ${{ env.TF_DIR }}
-        run: terraform show -no-color destroy.tfplan
+        run: terraform show -no-color idle.tfplan
 
       - name: Destroy Application Infrastructure
         working-directory: ${{ env.TF_DIR }}
-        run: terraform apply -input=false -auto-approve destroy.tfplan
+        run: terraform apply -input=false -auto-approve idle.tfplan
